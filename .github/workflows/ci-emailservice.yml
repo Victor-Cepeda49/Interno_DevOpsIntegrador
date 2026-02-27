@@ -1,0 +1,37 @@
+name: CI Email Service
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'src/emailservice/**'
+      - '.github/workflows/ci-emailservice.yml'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'src/emailservice/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Descargar el código
+      uses: actions/checkout@v3
+
+    - name: Configurar Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Instalar dependencias y PyTest
+      run: |
+        cd src/emailservice
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pytest
+
+    - name: Ejecutar pruebas unitarias
+      run: |
+        cd src/emailservice
+        pytest test_email.py -v
